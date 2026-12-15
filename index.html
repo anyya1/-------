@@ -15,17 +15,21 @@
 
     </section>
 
-     <div class="category">   
-        <label>
-    <input type="checkbox" id="category1"> Категория 1
-</label>
-<label>
-    <input type="checkbox" id="category2"> Категория 2
-</label>
-<label>
-    <input type="checkbox" id="category3"> Категория 3
-</label>
-    </div>
+    <div class="layout">
+        <aside class="sidebar">
+            <div class="category">
+                <label><input type="checkbox" id="category1"> Категория 1</label>
+                <label><input type="checkbox" id="category2"> Категория 2</label>
+                <label><input type="checkbox" id="category3"> Категория 3</label>
+            </div>
+
+            <div class="price-filter">
+                <label for="priceMin">Цена от:</label>
+                <input type="number" id="priceMin" placeholder="От">
+                <label for="priceMax">до:</label>
+                <input type="number" id="priceMax" placeholder="До">
+            </div>
+        </aside>
 
     <main class="grid">
        <div class="card">

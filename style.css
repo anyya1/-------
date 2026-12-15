@@ -1,38 +1,127 @@
-.poisk{
-    display:flex;
-    justify-content: center;
-
+* {
+    box-sizing: border-box;
 }
-.category{
-    display:flex;
+
+body {
+    margin: 0;
+    padding: 15px 20px;
+    font-family: Arial, sans-serif;
+    background: #f5f7fa;
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.poisk {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 15px;
+    flex-shrink: 0;
+}
+
+.poisk input {
+    padding: 8px 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    width: 300px;
+}
+
+.layout {
+    display: flex;
+    gap: 20px;
+    flex: 1;              /* занимает всё оставшееся место по высоте */
+    min-height: 0;        /* критично: позволяет дочерним блокам скроллиться */
+    overflow: hidden;
+}
+
+.sidebar {
+    width: 200px;
+    background: #fff;
+    border-radius: 10px;
+    padding: 15px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    flex-shrink: 0;
+    height: 100%;
+    overflow-y: auto;
+}
+
+.category {
+    display: flex;
     flex-direction: column;
     align-items: flex-start;
-  
+    gap: 8px;
+}
+
+.price-filter {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.price-filter input {
+    padding: 6px 8px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    width: 100%;
 }
 
 .grid {
     display: grid;
     grid-template-columns: repeat(5, 1fr);
     gap: 15px;
-    max-width: 1200px;
-    margin: 0 auto;
+    flex: 1;
+    width: 100%;          /* убрал max-width: 1200px */
+    height: 100%;         /* сетка на всю высоту layout */
+    overflow-y: auto;     /* листается вниз */
+    align-content: start;
+    padding-right: 5px;
 }
+
 .card {
     background: #fff;
     border-radius: 10px;
     overflow: hidden;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-    cursor: pointer; 
+    cursor: pointer;
     transition: transform 0.2s, box-shadow 0.2s;
 }
 
 .card:hover {
-    transform: translateY(-4px); 
+    transform: translateY(-4px);
     box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
 }
 
-.card img { width: 100%; display: block; border-bottom: 1px solid #eee; }
+.card img {
+    width: 100%;
+    display: block;
+    border-bottom: 1px solid #eee;
+}
 
-.info { padding: 10px; }
-.price { font-size: 18px; font-weight: bold; }
-.desc { font-size: 11px; color: #777; margin-top: 5px; }
+.info {
+    padding: 10px;
+}
+
+.price {
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.desc {
+    font-size: 11px;
+    color: #777;
+    margin-top: 5px;
+}
+
+.grid::-webkit-scrollbar {
+    width: 6px;
+}
+.grid::-webkit-scrollbar-thumb {
+    background: #ccc;
+    border-radius: 3px;
+}
