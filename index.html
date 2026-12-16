@@ -1,26 +1,25 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ru">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Магазин LEGO</title>
     <link rel="stylesheet" href="style.css">
-    <script src="index.js" defer> </script>
+    <script src="index.js" defer></script>
 </head>
 <body>
+
     <section class="poisk">
-
-      <label for="searchInput">Поиск:</label>
-      <input type="text" id="searchInput" placeholder="Название...">
-
+        <label for="searchInput">Поиск:</label>
+        <input type="text" id="searchInput" placeholder="Название...">
     </section>
 
     <div class="layout">
         <aside class="sidebar">
             <div class="category">
-                <label><input type="checkbox" id="category1"> Категория 1</label>
-                <label><input type="checkbox" id="category2"> Категория 2</label>
-                <label><input type="checkbox" id="category3"> Категория 3</label>
+                <label><input type="checkbox" id="category1"> LEGO City</label>
+                <label><input type="checkbox" id="category2"> LEGO Technic</label>
+                <label><input type="checkbox" id="category3"> LEGO Star Wars</label>
             </div>
 
             <div class="price-filter">
@@ -32,5 +31,42 @@
         </aside>
 
         <main class="grid" id="grid"></main>
+    </div>
+
+       <button class="fab" id="openModal" title="Добавить товар">+</button>
+    
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal">
+            <button class="modal-close" id="closeModal">×</button>
+            <h2>Добавить товар</h2>
+
+            <div class="field">
+                <label for="newTitle">Название</label>
+                <input type="text" id="newTitle" placeholder="Например, Полицейский участок">
+            </div>
+
+            <div class="field">
+                <label for="newCategory">Категория</label>
+                <select id="newCategory">
+                    <option value="LEGO City">LEGO City</option>
+                    <option value="LEGO Technic">LEGO Technic</option>
+                    <option value="LEGO Star Wars">LEGO Star Wars</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label for="newImage">Ссылка на картинку</label>
+                <input type="text" id="newImage" placeholder="images/police.webp или https://…">
+            </div>
+
+            <div class="field">
+                <label for="newPrice">Цена (₽)</label>
+                <input type="number" id="newPrice" placeholder="Например, 1500">
+            </div>
+
+            <button class="modal-add" id="addProduct">Добавить</button>
+        </div>
+    </div>
+
 </body>
 </html>
